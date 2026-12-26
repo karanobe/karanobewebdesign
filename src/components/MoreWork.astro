@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { otherWork } from '../data/projects';
+const loop = [0, 1];
+---
+<section class="more" aria-labelledby="more-h">
+  <div class="wrap split-head" data-in>
+    <h2 id="more-h" class="h-xl">Not in weddings? You’re still invited.</h2>
+    <p>I have built for trainers, a law firm, food businesses and online stores as well. Same care, same prices.</p>
+  </div>
+  <div class="reel" tabindex="0" role="group" aria-label="Other websites, scrolls sideways">
+    <div class="reel-track">
+      {loop.map((n) => (
+        <ul aria-hidden={n ? 'true' : undefined}>
+          {otherWork.map((o) => (
+            <li>
+              <a href={o.url} target="_blank" rel="noopener" tabindex={n ? -1 : undefined}>
+                <Image src={o.shot} alt={n ? '' : `${o.name} website`} widths={[360, 720]} sizes="360px" quality={72} />
+                <strong>{o.name}</strong><span>{o.kind}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

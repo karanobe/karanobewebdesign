@@ -1,0 +1,14 @@
+---
+interface Props { items: { q: string; a: string }[]; heading?: string }
+const { items, heading = 'Questions, answered.' } = Astro.props;
+---
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <h2 id="faq-h" class="h-xl" data-in>{heading}</h2>
+    <div class="faq-list">
+      {items.map((f) => (
+        <details name="faq"><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>

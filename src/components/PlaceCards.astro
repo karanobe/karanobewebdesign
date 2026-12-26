@@ -1,0 +1,27 @@
+---
+import { niches } from '../data/niches';
+import Arrow from './Arrow.astro';
+---
+<section class="seats" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="split-head" data-in>
+      <h2 id="who-h" class="h-xl">Find your seat.</h2>
+      <p>Planners, photographers, venues and bridal studios all get booked in different ways. Pick yours to see what your site should do.</p>
+    </div>
+    <ul class="cards" data-in>
+      {niches.map((n, i) => (
+        <li style={`--d:${i}`}>
+          <a class="tent" href={`/${n.slug}`}>
+            <span class="tent-shade" aria-hidden="true"></span>
+            <span class="tent-front">
+              <span class="tent-name">{n.card}</span>
+              <span class="tent-line">{n.cardLine}</span>
+              <span class="tent-go"><Arrow /></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="seats-note">Florist, caterer, DJ or officiant? <a href="/contact">There is room for you too</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Screen from '../../components/Screen.astro';
+import Phone from '../../components/Phone.astro';
+import Arrow from '../../components/Arrow.astro';
+import Closing from '../../components/Closing.astro';
+import { projects } from '../../data/projects';
+import { niches } from '../../data/niches';
+import { site } from '../../data/site';
+
+export const getStaticPaths = () =>
+  projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+const { p, next } = Astro.props;
+const niche = niches.find((n) => n.feature === p.slug && n.slug !== 'wedding-venue-websites') ?? niches.find((n) => n.also.includes(p.slug))!;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Work', url: '/work' }, { name: p.name, url: `/work/${p.slug}` }];
+const schema = [{
+  '@type': 'CreativeWork',
+  name: `${p.name} website`,
+  url: `${site.url}/work/${p.slug}`,
+  description: p.description,
+  image: `${site.url}/og/${p.slug}.jpg`,
+  creator: { '@id': `${site.url}/#person` },
+  about: { '@type': 'WebSite', name: p.name, url: p.url },
+}];
+---
+<Base title={p.title} description={p.description} ogImage={`/og/${p.slug}.jpg`} crumbs={crumbs} schema={schema} headerInk={p.ink} themeColor={p.ground}>
+  <div class="case" style={`--ground:${p.ground};--ink:${p.ink}`}>
+    <section class="case-top">
+      <div class="wrap">
+        <Crumbs items={crumbs} />
+        <h1 class="h-xxl rise">{p.name}</h1>
+        <div class="case-intro">
+          <p class="lead rise">{p.brief}</p>
+          <dl>
+            <div><dt>What they do</dt><dd>{p.kind}</dd></div>
+            {p.place && <div><dt>Where</dt><dd>{p.place}</dd></div>}
+            <div><dt>Built with</dt><dd>{p.stack}</dd></div>
+            {p.status && <div><dt>Status</dt><dd>{p.status}</dd></div>}
+          </dl>
+        </div>
+        <p><a class="btn btn-ink" href={p.url} target="_blank" rel="noopener">Visit the live site <Arrow out /></a></p>
+      </div>
+      <div class="wrap case-shot"><Screen src={p.desktop} alt={`${p.name} website home page on a laptop`} host={p.host} eager name={`shot-${p.slug}`} sizes="(min-width: 1300px) 1200px, 94vw" /></div>
+    </section>
+
+    <section class="wrap case-story">
+      <h2 class="h-xl" data-in>The thinking</h2>
+      <div data-in>{p.approach.map((t) => <p>{t}</p>)}</div>
+    </section>
+
+    <section class="case-band">
+      <div class="wrap case-band-in">
+        <div class="case-art" data-p="through">
+          <Screen src={p.full} alt={`${p.name} home page, top to bottom`} host={p.host} full sizes="(min-width: 900px) 640px, 92vw" />
+          <Phone src={p.phone} alt={`${p.name} on a phone`} />
+        </div>
+        <div class="case-built">
+          <h2 class="h-l">What I built</h2>
+          <ul>{p.built.map((b) => <li data-in><h3>{b.h}</h3><p>{b.p}</p></li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="wrap case-next" aria-label="Keep looking">
+    <a href={`/work/${next.slug}`}><span>Next project</span><strong class="h-xl">{next.name}</strong></a>
+    <a href={`/${niche.slug}`}><span>Do similar work?</span><strong class="h-xl">Websites for {niche.card.toLowerCase()}</strong></a>
+  </nav>
+  <Closing type={niche.formType} />
+</Base>

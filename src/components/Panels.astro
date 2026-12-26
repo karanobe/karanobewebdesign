@@ -1,0 +1,29 @@
+---
+import type { Project } from '../data/projects';
+import Screen from './Screen.astro';
+import Phone from './Phone.astro';
+import Arrow from './Arrow.astro';
+interface Props { items: Project[] }
+const { items } = Astro.props;
+---
+<div class="panels">
+  {items.map((p) => (
+    <article class="panel" data-p="stack" style={`--ground:${p.ground};--ink:${p.ink}`}>
+      <div class="panel-in">
+        <div class="panel-text">
+          <p class="kind">{p.kind}{p.place && `, ${p.place}`}</p>
+          <h3 class="h-xl"><a href={`/work/${p.slug}`}>{p.name}</a></h3>
+          <p class="panel-line">{p.line}</p>
+          <p class="panel-links">
+            <a class="btn btn-ink" href={`/work/${p.slug}`} aria-label={`See the project: ${p.name}`}>See the project</a>
+            <a class="link" href={p.url} target="_blank" rel="noopener" aria-label={`Visit site: ${p.name}, opens in a new tab`}>Visit site <Arrow out /></a>
+          </p>
+        </div>
+        <div class="panel-art">
+          <Screen src={p.full} alt={`${p.name} website design, full home page`} host={p.host} full />
+          <Phone src={p.phone} alt={`${p.name} website on a phone`} />
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

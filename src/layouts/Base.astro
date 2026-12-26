@@ -1,0 +1,132 @@
+---
+import '@fontsource/libre-caslon-condensed/latin-400.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import display from '@fontsource/libre-caslon-condensed/files/libre-caslon-condensed-latin-400-normal.woff2?url';
+import body from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, prices } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  crumbs?: { name: string; url: string }[];
+  faqs?: { q: string; a: string }[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** color behind the header at the top of the page */
+  headerTone?: 'blue' | 'white';
+  /** header text color while it sits on a colored top section */
+  headerInk?: string;
+  themeColor?: string;
+}
+const { title, description, ogImage = '/og/home.jpg', crumbs = [], faqs = [], schema = [], noindex = false, headerTone = 'white', headerInk, themeColor } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const canonical = site.url + (path || '/');
+const abs = (u: string) => (u === '/' ? `${site.url}/` : site.url + u);
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: 'Karan Oberoi',
+    url: site.portfolio,
+    jobTitle: 'Web designer and developer',
+    email: site.email,
+    knowsAbout: ['Web design for wedding businesses', 'Wedding photography', 'Local SEO', 'Shopify', 'Conversion rate optimization', 'Web performance'],
+    sameAs: [site.portfolio, site.linkedin, site.photography, site.instagram],
+  },
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/#business`,
+    name: site.name,
+    url: `${site.url}/`,
+    description: 'Web design and development for wedding planners, photographers, venues and bridal studios in Orange County, California.',
+    email: site.email,
+    telephone: '+1-714-455-9007',
+    image: `${site.url}/og/home.jpg`,
+    founder: { '@id': `${site.url}/#person` },
+    address: { '@type': 'PostalAddress', addressLocality: 'Placentia', addressRegion: 'CA', addressCountry: 'US' },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Orange County, California' },
+      { '@type': 'State', name: 'California' },
+      { '@type': 'Country', name: 'United States' },
+    ],
+    priceRange: '$500 - $3000',
+    sameAs: [site.instagram],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Web design services',
+      itemListElement: prices.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: p.name, description: p.summary, url: `${site.url}/services#${p.id}` },
+        priceSpecification: {
+          '@type': p.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+          priceCurrency: 'USD',
+          ...(p.monthly ? { price: p.min, unitText: 'month' } : { minPrice: p.min, ...(p.max && { maxPrice: p.max }) }),
+        },
+      })),
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: `${site.url}/`,
+    name: site.name,
+    publisher: { '@id': `${site.url}/#business` },
+    inLanguage: 'en-US',
+  },
+  { '@type': 'WebPage', '@id': `${canonical}#page`, url: canonical, name: title, description, isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#business` } },
+  ...schema,
+];
+if (crumbs.length)
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })),
+  });
+if (faqs.length)
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content={themeColor ?? (headerTone === 'blue' ? '#BDD2EE' : '#FFFFFF')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.url + ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={ld} />
+  </head>
+  <body style={headerInk && `--head-ink:${headerInk};--case-ground:${themeColor}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
