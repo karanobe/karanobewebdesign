@@ -51,12 +51,12 @@ const schema = [{
 
   <section class="notes wrap" id="example" aria-labelledby="notes-h" style={`--ground:${f.ground};--ink:${f.ink}`}>
     <div class="split-head" data-in>
-      <h2 id="notes-h" class="h-xl">{f.name}, from top to bottom.</h2>
+      <h2 id="notes-h" class="h-xl">{f.name}, from {f.fullSpan ?? 'top to bottom'}.</h2>
       <p>{n.featureNote}</p>
     </div>
     <div class="notes-grid">
       <figure class="notes-page">
-        <Image src={f.full} alt={`${n.featureLabel}: the whole home page`} widths={[480, 800, 1200]} sizes="(min-width: 900px) 620px, 92vw" quality={74} />
+        <Image src={f.full} alt={`${n.featureLabel}: ${f.fullSpan ? `the home page from ${f.fullSpan}` : 'the whole home page'}`} widths={[480, 800, 1200]} sizes="(min-width: 900px) 620px, 92vw" quality={74} />
         {n.notes.map((x, i) => <span class="pin" style={`top:${x.y * 100}%`} aria-hidden="true">{i + 1}</span>)}
       </figure>
       <ol class="notes-list" style={`--ratio:${f.full.height / f.full.width}`}>

@@ -1,5 +1,8 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/work/tania-madahar", "destination": "/work/tania-oberoi", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

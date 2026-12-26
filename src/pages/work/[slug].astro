@@ -33,7 +33,7 @@ const schema = [{
         <div class="case-intro">
           <p class="lead rise">{p.brief}</p>
           <dl>
-            <div><dt>What they do</dt><dd>{p.kind}</dd></div>
+            <div><dt>{p.status === 'Concept site' ? 'What it is' : 'What they do'}</dt><dd>{p.kind}</dd></div>
             {p.place && <div><dt>Where</dt><dd>{p.place}</dd></div>}
             <div><dt>Built with</dt><dd>{p.stack}</dd></div>
             {p.status && <div><dt>Status</dt><dd>{p.status}</dd></div>}
@@ -52,7 +52,7 @@ const schema = [{
     <section class="case-band">
       <div class="wrap case-band-in">
         <div class="case-art" data-p="through">
-          <Screen src={p.full} alt={`${p.name} home page, top to bottom`} host={p.host} full sizes="(min-width: 900px) 640px, 92vw" />
+          <Screen src={p.full} alt={`${p.name} home page, ${p.fullSpan ? `from ${p.fullSpan}` : 'top to bottom'}`} host={p.host} full sizes="(min-width: 900px) 640px, 92vw" />
           <Phone src={p.phone} alt={`${p.name} on a phone`} />
         </div>
         <div class="case-built">

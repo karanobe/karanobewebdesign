@@ -20,7 +20,7 @@ const { items } = Astro.props;
           </p>
         </div>
         <div class="panel-art">
-          <Screen src={p.full} alt={`${p.name} website design, full home page`} host={p.host} full />
+          <Screen src={p.full} alt={`${p.name} website design, ${p.fullSpan ? `home page from ${p.fullSpan}` : 'full home page'}`} host={p.host} full />
           <Phone src={p.phone} alt={`${p.name} website on a phone`} />
         </div>
       </div>
