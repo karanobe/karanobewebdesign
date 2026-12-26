@@ -11,7 +11,7 @@ const { type, heading = 'Let’s set a date.' } = Astro.props;
     <p>A free 15-minute call. I will look at your site before we talk and tell you what I would fix first.</p>
     <p class="closing-links">
       <a class="btn btn-blue" href={type ? `/contact?type=${encodeURIComponent(type)}` : '/contact'}>Start a project</a>
-      <a class="link" href={site.phoneHref}>or call {site.phone}</a>
+      <a class="link" href={`mailto:${site.email}`}>or email {site.email}</a>
     </p>
   </div>
 </section>

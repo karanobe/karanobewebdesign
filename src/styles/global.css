@@ -343,7 +343,12 @@ a:hover > .arrow { transform: translateX(3px); }
 .grid-work h2, .grid-work h3 { font: 400 clamp(32px, 3.2vw, 44px) / 1.05 var(--display); letter-spacing: -0.02em; margin-top: 22px; }
 .grid-work p { color: var(--wine-soft); margin-top: 6px; }
 .grid-work em { color: var(--wine); margin-left: 12px; padding: 3px 10px; border-radius: 99px; background: var(--blue-pale); font-size: 14px; white-space: nowrap; }
-@media (min-width: 800px) { .grid-work { grid-template-columns: 1fr 1fr; gap: 72px 32px; } }
+@media (min-width: 800px) {
+  .grid-work { grid-template-columns: 1fr 1fr; gap: 72px 32px; }
+  /* With an odd number of projects, the first one runs full width. */
+  .grid-work article:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .grid-work article:first-child:nth-last-child(odd) .grid-art { aspect-ratio: 2.1; padding: 5% 12% 0; }
+}
 
 .case { color: var(--wine); }
 .case-top { background: linear-gradient(var(--ground) calc(100% - 14vw), var(--white) 0); color: var(--ink); padding-top: calc(var(--head) + 40px); }

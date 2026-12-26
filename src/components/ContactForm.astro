@@ -39,7 +39,7 @@ const types = [...niches.map((n) => n.formType), 'Florist or other vendor', 'Som
 </form>
 <div class="reply reply-done" id="contact-done" tabindex="-1" hidden>
   <h2>Thank you. It’s on its way.</h2>
-  <p>I will reply within 24 hours. If your date is close, call {site.phone}.</p>
+  <p>I will reply within 24 hours. If something comes up before then, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 </div>
 
 <script>

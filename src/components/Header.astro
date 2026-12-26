@@ -20,7 +20,7 @@ const on = (href: string) => here === href || here.startsWith(href + '/');
       <a class="menu-big" href="/contact">Start a project</a>
       <div class="menu-small">
         {niches.map((n) => <a href={`/${n.slug}`}>For {n.card.toLowerCase()}</a>)}
-        <a href={site.phoneHref}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </nav>
   </div>

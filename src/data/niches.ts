@@ -149,11 +149,11 @@ export const niches: Niche[] = [
       { h: 'Your brides', p: 'Finished looks on real people. The most persuasive page on the site.' },
     ],
     search: ['bridal lehenga Orange County', 'bridal boutique appointment near me', 'custom sherwani California', 'Indian wedding outfits Artesia'],
-    also: ['tania-madahar', 'told-beautifully'],
+    also: ['told-beautifully', 'sprig-and-ivy'],
     faqs: [
       { q: 'Can I sell online as well as by appointment?', a: 'Yes. You can keep bridal by appointment and sell accessories or party wear online. Stores run from $1,500 to $3,000 on Shopify or a custom build.' },
       { q: 'I add new pieces every week. Can I update it myself?', a: 'Yes. A store comes with Shopify’s own editor. For a lookbook site, I can set up a simple way for you to add photos, or handle it for you under the $50 a month care plan.' },
-      { q: 'Do you have experience with South Asian bridal wear?', a: 'Yes. Prathaa Design Studio and Tania Madahar are both South Asian bridal studios in California, and both sites are live.' },
+      { q: 'Do you have experience with South Asian bridal wear?', a: 'Yes. I built the site for Prathaa Design Studio, an Indian bridal and party wear studio in Corona, and it is live now.' },
     ],
   },
 ];

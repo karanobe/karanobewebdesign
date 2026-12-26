@@ -13,7 +13,7 @@ const schema = [{
 ---
 <Base
   title="Wedding Industry Website Examples | Karan Oberoi"
-  description="Real websites for a wedding planner, bridal studios, a wedding photographer and wedding software. See the screenshots, then visit each one live."
+  description="Real websites for a wedding planner, a bridal studio, a wedding photographer and wedding software. See the screenshots, then visit each one live."
   ogImage="/og/work.jpg"
   crumbs={[{ name: 'Home', url: '/' }, { name: 'Work', url: '/work' }]}
   schema={schema}
@@ -26,7 +26,7 @@ const schema = [{
     {projects.map((p, i) => (
       <article data-in>
         <a href={`/work/${p.slug}`} style={`--ground:${p.ground}`}>
-          <span class="grid-art"><Screen src={p.desktop} alt={`${p.name} website home page`} name={`shot-${p.slug}`} eager={i < 2} sizes="(min-width: 800px) 42vw, 84vw" /></span>
+          <span class="grid-art"><Screen src={p.desktop} alt={`${p.name} website home page`} name={`shot-${p.slug}`} eager={i < 2} sizes={i === 0 && projects.length % 2 ? '(min-width: 800px) 74vw, 84vw' : '(min-width: 800px) 42vw, 84vw'} /></span>
           <h2>{p.name}</h2>
           <p>{p.kind}{p.place && `, ${p.place}`}{p.status && <em>{p.status}</em>}</p>
         </a>

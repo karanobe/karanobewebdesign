@@ -2,8 +2,6 @@ export const site = {
   url: 'https://webdesign.karanobe.com',
   name: 'Karan Oberoi Web Design',
   email: 'contact@karanobe.com',
-  phone: '(714) 455-9007',
-  phoneHref: 'tel:+17144559007',
   instagram: 'https://www.instagram.com/karanobewebdesign/',
   linkedin: 'https://www.linkedin.com/in/karanobe',
   portfolio: 'https://karanobe.com',
