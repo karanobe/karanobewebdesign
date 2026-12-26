@@ -1,0 +1,17 @@
+---
+import Rings from './Rings.astro';
+import { site } from '../data/site';
+interface Props { type?: string; heading?: string }
+const { type, heading = 'Let’s set a date.' } = Astro.props;
+---
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap" data-in>
+    <Rings size={120} class="rings-draw" />
+    <h2 id="closing-h" class="h-xxl">{heading}</h2>
+    <p>A free 15-minute call. I will look at your site before we talk and tell you what I would fix first.</p>
+    <p class="closing-links">
+      <a class="btn btn-blue" href={type ? `/contact?type=${encodeURIComponent(type)}` : '/contact'}>Start a project</a>
+      <a class="link" href={`mailto:${site.email}`}>or email {site.email}</a>
+    </p>
+  </div>
+</section>

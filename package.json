@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/libre-caslon-condensed": "^6.0.0",
     "astro": "^5.7.0"
   }
 }

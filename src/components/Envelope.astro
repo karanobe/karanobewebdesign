@@ -1,0 +1,40 @@
+---
+/** The hero. An envelope opens and real client sites rise out of it like an invitation suite. */
+import { Image } from 'astro:assets';
+import { bySlug } from '../data/projects';
+import Rings from './Rings.astro';
+const cards = ['told-beautifully', 'tania-madahar', 'sprig-and-ivy', 'karanobe-photography', 'feteio'].map(bySlug);
+---
+<div class="env">
+  <svg class="env-back" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><rect width="1000" height="560" rx="10" fill="#2A0610" /></svg>
+  <div class="env-flap env-flap-open" aria-hidden="true">
+    <svg viewBox="0 0 1000 270">
+      <defs>
+        <pattern id="liner" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#F2F6FC" /><rect width="13" height="26" fill="#8FB0DC" /></pattern>
+      </defs>
+      <path d="M0 270 L468 14 Q500 -4 532 14 L1000 270Z" fill="#5A1429" />
+      <path d="M52 270 L474 36 Q500 22 526 36 L948 270Z" fill="url(#liner)" />
+    </svg>
+  </div>
+  <ul class="env-cards">
+    {cards.map((c, i) => (
+      <li style={`--i:${i - 2};--o:${[3, 1, 0, 2, 4][i]}`}>
+        <a href={`/work/${c.slug}`} aria-label={`${c.name}, ${c.kind.toLowerCase()}`}>
+          <Image src={c.desktop} alt={`${c.name} website, ${c.kind.toLowerCase()}`} widths={[360, 560, 840, 1120]} sizes="(min-width: 900px) 560px, 72vw" quality={78} loading="eager" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <svg class="env-front" viewBox="0 0 1000 560" aria-hidden="true">
+    <path d="M0 8 Q0 0 8 4 L470 158 Q500 168 500 180 L500 560 H10 Q0 560 0 550Z" fill="#4A0F20" />
+    <path d="M1000 8 Q1000 0 992 4 L530 158 Q500 168 500 180 L500 560 H990 Q1000 560 1000 550Z" fill="#430C1C" />
+    <path d="M0 560 L452 146 Q500 104 548 146 L1000 560Z" fill="#5A1429" />
+    <path d="M0 560 L452 146 Q500 104 548 146 L1000 560" fill="none" stroke="#7A2A43" stroke-width="1.5" />
+  </svg>
+  <div class="env-flap env-flap-shut" aria-hidden="true">
+    <svg viewBox="0 0 1000 185">
+      <path d="M0 6 Q0 0 8 0 H992 Q1000 0 1000 6 L548 166 Q500 184 452 166Z" fill="#641A31" />
+    </svg>
+    <span class="seal"><Rings size={46} /></span>
+  </div>
+</div>

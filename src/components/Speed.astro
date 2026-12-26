@@ -1,0 +1,22 @@
+---
+import { otherWork } from '../data/projects';
+import Arrow from './Arrow.astro';
+const nate = otherWork.find((o) => o.name === 'BuiltByNate')!;
+---
+<section class="speed" aria-labelledby="speed-h">
+  <div class="wrap speed-in">
+    <div class="dial" data-dial style="--v:1">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" pathLength="100" />
+        <circle class="dial-fill" cx="100" cy="100" r="92" pathLength="100" />
+      </svg>
+      <p><span class="dial-n" data-in data-count="41,100">100</span><span class="dial-l">Google PageSpeed</span></p>
+    </div>
+    <div class="speed-text" data-in>
+      <h2 id="speed-h" class="h-xl">From 41 to 100.</h2>
+      <p>That is what a rebuild did for the Google PageSpeed score of <a href={nate.url} target="_blank" rel="noopener">BuiltByNate</a>, a personal trainer in Orange.</p>
+      <p>It matters even more in weddings, where every page is full of photographs. Couples are scrolling on their phones, often between a dozen open tabs. The site that appears first gets looked at first.</p>
+      <a class="link" href="/services">What every build includes <Arrow /></a>
+    </div>
+  </div>
+</section>

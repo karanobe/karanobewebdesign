@@ -1,9 +1,44 @@
 ---
-import Layout from "../layouts/Layout.astro";import Nav from "../components/Nav.astro";import PageHero from "../components/PageHero.astro";import AboutContent from "../components/AboutContent.astro";import CTA from "../components/CTA.astro";import Footer from "../components/Footer.astro";import "../styles/global.css";
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import Arrow from '../components/Arrow.astro';
+import Rings from '../components/Rings.astro';
+import { bySlug } from '../data/projects';
+import { site } from '../data/site';
+const photo = bySlug('karanobe-photography');
+const facts = [
+  { h: 'More than ten years', p: 'Building websites for small businesses and online brands, since 2015.' },
+  { h: 'More than 400 sales pages', p: 'Built for health, skincare and supplement brands, where every page is measured by what it sells.' },
+  { h: 'Behind the camera', p: 'I run KaranObe Photography and shoot weddings, elopements and engagements across California.' },
+  { h: 'One person', p: 'You talk to me, I design it, I build it, and I am the one who answers when you need a change.' },
+];
 ---
-<Layout
-  title="About Karan Oberoi — Web Designer in Orange County, CA"
-  description="Meet Karan Oberoi, a freelance web designer in Orange County, CA. I build fast, affordable websites for local businesses — from nail salons to law firms — that rank on Google and drive bookings."
-  keywords="Karan Oberoi web designer, freelance web designer Orange County, about Karan Oberoi, Orange County CA web developer, affordable web designer Irvine CA"
-  breadcrumbs={[{ name: "Home", url: "/" }, { name: "About", url: "/about" }]}
-><Nav /><main><PageHero label="About Me" headline="Why" serif="Karan" subtitle="I'm on a mission to give every local business a website that's as good as they are." /><AboutContent /><CTA /></main><Footer /></Layout>
+<Base
+  title="Karan Oberoi, Web Designer in Orange County, CA"
+  description="Karan Oberoi is a web designer and wedding photographer in Placentia, CA. Ten years of building pages that sell, now for wedding businesses."
+  ogImage="/og/about.jpg"
+  crumbs={[{ name: 'Home', url: '/' }, { name: 'About', url: '/about' }]}
+>
+  <section class="page-top wrap">
+    <h1 class="h-xxl rise">Hi, I’m Karan.</h1>
+    <p class="lead rise">I’m a web designer and developer in Orange County, California. I also photograph weddings.</p>
+  </section>
+  <section class="wrap story">
+    <figure data-in><Image src={photo.desktop} alt="KaranObe Photography, my wedding photography site" widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 54vw, 94vw" quality={78} loading="eager" /><figcaption><a href={site.photography} target="_blank" rel="noopener">photography.karanobe.com <Arrow out /></a></figcaption></figure>
+    <div data-in>
+      <p>Most of my career has been spent building sales pages and online stores. It is precise work: you change one thing, you watch the numbers, and you learn what helps someone say yes.</p>
+      <p>Weddings are the other half. I photograph them, and I have built sites for a planner, two bridal studios and the software planners use on the day.</p>
+      <p>The two belong together. Wedding businesses do beautiful work, and too often the website hides it behind slow galleries, missing prices and a form that never asks for the date. That is the part I fix.</p>
+      <p>Away from my desk you’ll find me on a basketball, pickleball or tennis court. If it has a net, I’m in.</p>
+    </div>
+  </section>
+  <section class="facts">
+    <div class="wrap">
+      <Rings size={90} class="rings-draw" />
+      <ul data-in>{facts.map((f) => <li><h2>{f.h}</h2><p>{f.p}</p></li>)}</ul>
+      <p class="after"><a class="link" href={site.portfolio} target="_blank" rel="noopener">My full portfolio and resume <Arrow out /></a></p>
+    </div>
+  </section>
+  <Closing />
+</Base>

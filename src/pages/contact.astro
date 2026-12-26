@@ -1,9 +1,26 @@
 ---
-import Layout from "../layouts/Layout.astro";import Nav from "../components/Nav.astro";import PageHero from "../components/PageHero.astro";import ContactForm from "../components/ContactForm.astro";import Footer from "../components/Footer.astro";import "../styles/global.css";
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
 ---
-<Layout
-  title="Hire a Web Designer in Orange County — Free Consultation | Karan Oberoi"
-  description="Ready for a new website? Contact Karan Oberoi, web designer in Orange County, CA. Free 15-minute discovery call, honest pricing, no contracts. Serving Irvine, Anaheim, Santa Ana & all of OC."
-  keywords="hire web designer Orange County, contact web designer, free website consultation Orange County, web design quote, Orange County web designer contact, website redesign Orange County"
-  breadcrumbs={[{ name: "Home", url: "/" }, { name: "Contact", url: "/contact" }]}
-><Nav /><main><PageHero label="Start a Project" headline="Let's" serif="talk" subtitle="Book a free 15-minute discovery call or send me a message. No pressure, no contracts, just a conversation." /><ContactForm /></main><Footer /></Layout>
+<Base
+  title="Start a Wedding Business Website | Karan Oberoi"
+  description="Tell me about your wedding business and what your website should do. Free 15-minute call and a reply within 24 hours. Orange County, CA and beyond."
+  ogImage="/og/contact.jpg"
+  crumbs={[{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }]}
+  headerTone="blue"
+>
+  <section class="contact">
+    <div class="wrap contact-in">
+      <div class="contact-text">
+        <h1 class="h-xxl rise">Kindly reply.</h1>
+        <p class="lead rise">Three short steps. I will look at your site, then write back within 24 hours with what I would do first.</p>
+        <dl class="rise">
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Based in</dt><dd>Placentia, Orange County, CA</dd></div>
+        </dl>
+      </div>
+      <div class="contact-card"><ContactForm /></div>
+    </div>
+  </section>
+</Base>
