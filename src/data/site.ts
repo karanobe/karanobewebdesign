@@ -5,7 +5,6 @@ export const site = {
   instagram: 'https://www.instagram.com/karanobewebdesign/',
   linkedin: 'https://www.linkedin.com/in/karanobe',
   portfolio: 'https://karanobe.com',
-  photography: 'https://photography.karanobe.com',
   formEndpoint: 'https://submit-form.com/jBP7k8OCH',
 };
 
