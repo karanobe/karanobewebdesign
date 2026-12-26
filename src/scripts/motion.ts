@@ -117,7 +117,6 @@ const setMenu = (open: boolean) => {
   head?.classList.toggle('is-open', open);
   document.documentElement.classList.toggle('menu-open', open);
   toggle?.setAttribute('aria-expanded', String(open));
-  if (toggle) toggle.textContent = open ? 'Close' : 'Menu';
 };
 toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
