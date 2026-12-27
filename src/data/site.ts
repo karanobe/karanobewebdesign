@@ -47,7 +47,7 @@ export const prices: Price[] = [
       'Designed around your photos and brand',
       'Works on phones, tablets and laptops',
       'Inquiry form',
-      'Google and search setup',
+      'Search and Google Business Profile setup',
       'Domain and security certificate',
       'Same-day changes',
     ],
@@ -80,7 +80,7 @@ export const prices: Price[] = [
     includes: [
       'Hosting and monitoring',
       'Monthly updates',
-      'Google Business Profile',
+      'Google Business Profile updates',
       'Monthly traffic report',
       'Speed and security checks',
       'No long-term contract',
@@ -114,7 +114,7 @@ export const faqs = [
   },
   {
     q: 'Will couples find my site on Google?',
-    a: 'I can’t promise a ranking. I’ll set up your pages and your Google Business Profile properly, which is the part you can control.',
+    a: 'I can’t promise a ranking. The $500 website includes setting up your pages and your Google Business Profile properly, which is the part you can control. Ongoing profile updates are part of the $50 a month plan.',
   },
   {
     q: 'I already have a site. Can you rebuild it?',
