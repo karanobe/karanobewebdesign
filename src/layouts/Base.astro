@@ -6,7 +6,7 @@ import display from '@fontsource/libre-caslon-condensed/files/libre-caslon-conde
 import body from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, prices } from '../data/site';
+import { site, prices, priceLine } from '../data/site';
 
 interface Props {
   title: string;
@@ -44,7 +44,7 @@ const graph: Record<string, unknown>[] = [
     '@id': `${site.url}/#business`,
     name: site.name,
     url: `${site.url}/`,
-    description: 'Web design and development for wedding planners, photographers, venues and bridal studios in Orange County, California.',
+    description: `Web design for wedding planners, photographers, venues and bridal studios in Orange County, California. ${priceLine}`,
     email: site.email,
     image: `${site.url}/og/home.jpg`,
     founder: { '@id': `${site.url}/#person` },
@@ -54,18 +54,27 @@ const graph: Record<string, unknown>[] = [
       { '@type': 'State', name: 'California' },
       { '@type': 'Country', name: 'United States' },
     ],
-    priceRange: '$500 - $3000',
+    priceRange: '$500+',
     sameAs: [site.instagram],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Web design services',
       itemListElement: prices.map((p) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: p.name, description: p.summary, url: `${site.url}/services#${p.id}` },
+        '@id': `${site.url}/#offer-${p.id}`,
+        name: p.name,
+        url: `${site.url}/services#${p.id}`,
+        description: `${p.price} ${p.unit}. ${p.summary}`,
+        priceCurrency: 'USD',
+        ...(p.kind === 'flat' && { price: p.amount }),
+        availability: 'https://schema.org/InStock',
+        seller: { '@id': `${site.url}/#business` },
+        itemOffered: { '@type': 'Service', name: p.name, serviceType: 'Web design', description: `${p.summary} Includes: ${p.includes.join('; ')}.`, provider: { '@id': `${site.url}/#business` } },
         priceSpecification: {
-          '@type': p.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+          '@type': p.kind === 'monthly' ? 'UnitPriceSpecification' : 'PriceSpecification',
           priceCurrency: 'USD',
-          ...(p.monthly ? { price: p.min, unitText: 'month' } : { minPrice: p.min, ...(p.max && { maxPrice: p.max }) }),
+          ...(p.kind === 'from' ? { minPrice: p.amount } : { price: p.amount }),
+          ...(p.kind === 'monthly' && { unitText: 'month' }),
         },
       })),
     },
@@ -104,6 +113,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Services and prices in plain text" />
     <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content={themeColor ?? (headerTone === 'blue' ? '#BDD2EE' : '#FFFFFF')} />

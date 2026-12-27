@@ -282,9 +282,18 @@ a:hover > .arrow { transform: translateX(3px); }
 .course ul { margin-top: 28px; }
 .course li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 16px; }
 @media (min-width: 900px) {
-  .menu-card { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 16px; }
-  .course + .course { border-top: 0; margin-inline: 0; border-left: 1px solid var(--rule); }
+  .menu-card { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 16px; }
+  .course + .course { margin-inline: 44px 0; }
+  .course:last-child { margin-inline: 0 44px; border-left: 1px solid var(--rule); }
+  .course-main { grid-column: 1 / -1; }
+  .course-main ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; max-width: 860px; margin-inline: auto; }
 }
+/* The main course */
+.course-main .course-name { font: 400 clamp(30px, 3.4vw, 48px) / 1.05 var(--display); letter-spacing: -0.015em; }
+.course-main .course-price { font-size: clamp(120px, 17vw, 240px); line-height: 0.86; letter-spacing: -0.045em; margin: 22px 0 26px; }
+.course-main .course-price span { font-size: 18px; margin-top: 20px; }
+.course-main .course-sum { font-size: 19px; max-width: 28em; }
+.course-note { margin-top: 26px; font-weight: 550; }
 .price-page { padding-bottom: 0; }
 
 /* Other work reel */
