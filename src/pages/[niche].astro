@@ -39,7 +39,7 @@ const schema = [{
       <Crumbs items={crumbs} />
       <h1 class="h-xxl rise">{n.h1}</h1>
       <p class="lead rise">{n.intro}</p>
-      <p class="hero-links rise"><a class="btn" href={`/contact?type=${encodeURIComponent(n.formType)}`}>Book your day</a><a class="link" href="#example">See an example</a></p>
+      <p class="hero-links rise"><a class="btn" href={site.bookingUrl}>Book your day</a><a class="link" href="#example">See an example</a></p>
      </div>
      <div class="niche-art">
        <Phone src={also[0].phone} alt={`${also[0].name} website on a phone`} eager />
@@ -104,5 +104,5 @@ const schema = [{
 
   <Faq items={questions} />
   <nav class="wrap others" aria-label="Other wedding businesses"><p>Also for {others.map((o, i) => <Fragment>{i > 0 && (i === others.length - 1 ? ' and ' : ', ')}<a href={`/${o.slug}`}>{o.card.toLowerCase()}</a></Fragment>)}.</p></nav>
-  <Closing type={n.formType} />
+  <Closing />
 </Base>
