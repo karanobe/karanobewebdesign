@@ -18,7 +18,7 @@ const f = bySlug(n.feature);
 const also = n.also.map(bySlug);
 const others = niches.filter((x) => x.slug !== n.slug);
 const crumbs = [{ name: 'Home', url: '/' }, { name: n.card, url: `/${n.slug}` }];
-const questions = [...n.faqs, faqs[1], faqs[3]];
+const questions = [...n.faqs, faqs[0], faqs[1], faqs[3]];
 const schema = [{
   '@type': 'Service',
   '@id': `${site.url}/${n.slug}#service`,
@@ -29,7 +29,7 @@ const schema = [{
   provider: { '@id': `${site.url}/#business` },
   audience: { '@type': 'BusinessAudience', audienceType: `${n.card} ${n.cardLine}` },
   areaServed: [{ '@type': 'AdministrativeArea', name: 'Orange County, California' }, { '@type': 'Country', name: 'United States' }],
-  offers: { '@type': 'Offer', name: prices[0].name, price: prices[0].amount, priceCurrency: 'USD' },
+  offers: { '@type': 'Offer', name: prices[0].name, description: `${prices[0].price} ${prices[0].unit}. ${prices[0].summary}`, price: prices[0].amount, priceCurrency: 'USD', url: `${site.url}/services#${prices[0].id}` },
 }];
 ---
 <Base title={n.title} description={n.description} ogImage={`/og/${n.slug}.jpg`} crumbs={crumbs} faqs={questions} schema={schema} headerTone="blue">

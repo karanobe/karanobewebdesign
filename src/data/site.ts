@@ -80,6 +80,9 @@ export const prices: Price[] = [
   },
 ];
 
+/** One sentence with every price, for structured data and llms.txt */
+export const priceLine = 'Website in a Day: $500 for up to five pages. Online stores: from $1,500. Hosting and care: $50 a month.';
+
 export const priceNote = '$500 is the price for the first ten websites. After that, it goes up.';
 
 export const faqs = [
