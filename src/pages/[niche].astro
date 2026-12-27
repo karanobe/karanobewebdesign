@@ -18,7 +18,7 @@ const f = bySlug(n.feature);
 const also = n.also.map(bySlug);
 const others = niches.filter((x) => x.slug !== n.slug);
 const crumbs = [{ name: 'Home', url: '/' }, { name: n.card, url: `/${n.slug}` }];
-const questions = [...n.faqs, faqs[0], faqs[1], faqs[3]];
+const questions = [...n.faqs, ...faqs.slice(0, 3)];
 const schema = [{
   '@type': 'Service',
   '@id': `${site.url}/${n.slug}#service`,
@@ -50,7 +50,7 @@ const schema = [{
 
   <section class="notes wrap" id="example" aria-labelledby="notes-h" style={`--ground:${f.ground};--ink:${f.ink}`}>
     <div class="split-head" data-in>
-      <h2 id="notes-h" class="h-xl">{f.name}, from {f.fullSpan ?? 'top to bottom'}.</h2>
+      <h2 id="notes-h" class="h-xl">Example: {f.name}</h2>
       <p>{n.featureNote}</p>
     </div>
     <div class="notes-grid">
@@ -62,7 +62,7 @@ const schema = [{
         {n.notes.map((x, i) => <li data-in style={`--y:${x.y}`}><b aria-hidden="true">{i + 1}</b><h3>{x.h}</h3><p>{x.p}</p></li>)}
       </ol>
     </div>
-    <p class="after"><a class="link" href={`/work/${f.slug}`}>Read about this project <Arrow /></a> <a class="link" href={f.url} target="_blank" rel="noopener">Visit {f.host} <Arrow out /></a></p>
+    <p class="after"><a class="link" href={`/work/${f.slug}`}>About this project <Arrow /></a> <a class="link" href={f.url} target="_blank" rel="noopener">Visit {f.host} <Arrow out /></a></p>
   </section>
 
   <section class="needs" aria-labelledby="needs-h">
@@ -74,8 +74,8 @@ const schema = [{
 
   <section class="searches wrap" aria-labelledby="search-h">
     <div data-in>
-      <h2 id="search-h" class="h-xl">Found by people already looking.</h2>
-      <p>Couples search by place, style and budget. I write your pages around the searches that fit your business, then add the structured data and Google Business Profile that back them up.</p>
+      <h2 id="search-h" class="h-xl">What people search for</h2>
+      <p>I write your pages around searches like these.</p>
     </div>
     <ul aria-label="Example searches" data-in>
       {n.search.map((s, i) => <li style={`--d:${i}`}><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7.8" cy="7.8" r="5.3" /><path d="m12 12 4 4" /></svg><span style={`--n:${s.length}`}>{s}</span></li>)}
@@ -84,14 +84,14 @@ const schema = [{
 
   <section class="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="split-head" data-in><h2 id="price-h" class="h-xl">One day. $500.</h2><p>Up to five pages, paid in two halves. The first half books your day.</p></div>
+      <div class="split-head" data-in><h2 id="price-h" class="h-xl">Pricing</h2><p>Half upfront, half when it’s live.</p></div>
       <Prices />
       <p class="after"><a class="link" href="/services">See what’s included <Arrow /></a></p>
     </div>
   </section>
 
   <section class="wrap also" aria-labelledby="also-h">
-    <h2 id="also-h" class="h-xl" data-in>More from the wedding world.</h2>
+    <h2 id="also-h" class="h-xl" data-in>More work</h2>
     <div class="grid-work">
       {also.map((p) => (
         <article data-in><a href={`/work/${p.slug}`} style={`--ground:${p.ground}`}>

@@ -1,6 +1,6 @@
 ---
 interface Props { items: { q: string; a: string }[]; heading?: string }
-const { items, heading = 'Questions, answered.' } = Astro.props;
+const { items, heading = 'Questions' } = Astro.props;
 ---
 <section class="faq" aria-labelledby="faq-h">
   <div class="wrap faq-in">

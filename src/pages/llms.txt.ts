@@ -13,7 +13,7 @@ export const GET = () =>
 
 ${prices.map((p) => `### ${p.name}: ${p.price} ${p.unit}\n\n${p.summary}\n\n${p.includes.map((x) => `- ${x}`).join('\n')}`).join('\n\n')}
 
-${priceNote} Half books the day and half is due when the site goes live.
+Website in a Day: ${priceNote.charAt(0).toLowerCase()}${priceNote.slice(1)} Pay half upfront and half when the site goes live.
 
 ## Pages
 
