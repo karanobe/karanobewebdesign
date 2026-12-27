@@ -6,7 +6,7 @@ import display from '@fontsource/libre-caslon-condensed/files/libre-caslon-conde
 import body from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, prices, priceLine } from '../data/site';
+import { site, areaServed, prices, priceLine } from '../data/site';
 
 interface Props {
   title: string;
@@ -44,16 +44,12 @@ const graph: Record<string, unknown>[] = [
     '@id': `${site.url}/#business`,
     name: site.name,
     url: `${site.url}/`,
-    description: `Web design for wedding planners, photographers, venues and bridal studios in Orange County, California. ${priceLine}`,
+    description: `Web design for wedding planners, photographers, venues and bridal studios in Orange, CA and across Orange County. ${priceLine}`,
     email: site.email,
     image: `${site.url}/og/home.jpg`,
     founder: { '@id': `${site.url}/#person` },
-    address: { '@type': 'PostalAddress', addressLocality: 'Placentia', addressRegion: 'CA', addressCountry: 'US' },
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Orange County, California' },
-      { '@type': 'State', name: 'California' },
-      { '@type': 'Country', name: 'United States' },
-    ],
+    address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'CA', addressCountry: 'US' },
+    areaServed,
     priceRange: '$500+',
     sameAs: [site.instagram],
     hasOfferCatalog: {

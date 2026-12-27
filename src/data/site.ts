@@ -5,8 +5,18 @@ export const site = {
   instagram: 'https://www.instagram.com/karanobewebdesign/',
   linkedin: 'https://www.linkedin.com/in/karanobe',
   portfolio: 'https://karanobe.com',
+  city: 'Orange',
+  /** cities around Orange, for the FAQ, llms.txt and structured data */
+  nearby: ['Anaheim', 'Santa Ana', 'Tustin', 'Villa Park', 'Garden Grove', 'Fullerton', 'Placentia', 'Yorba Linda', 'Irvine'],
   formEndpoint: 'https://submit-form.com/jBP7k8OCH',
 };
+
+export const areaServed = [
+  ...[site.city, ...site.nearby].map((name) => ({ '@type': 'City', name: `${name}, CA` })),
+  { '@type': 'AdministrativeArea', name: 'Orange County, California' },
+  { '@type': 'State', name: 'California' },
+  { '@type': 'Country', name: 'United States' },
+];
 
 export const nav = [
   { href: '/work', label: 'Work' },
@@ -85,6 +95,11 @@ export const priceLine = 'Website in a Day: $500 for up to five pages. Online st
 
 export const priceNote = 'The price goes up after the first ten bookings.';
 
+export const areaFaq = {
+  q: 'Which areas do you work in?',
+  a: `I’m in ${site.city}, CA. I work with wedding businesses in ${site.nearby.join(', ')} and the rest of Orange County, and anywhere else in the US.`,
+};
+
 export const faqs = [
   {
     q: 'How much does a website cost for a wedding business?',
@@ -114,4 +129,5 @@ export const faqs = [
     q: 'Do you make wedding websites for couples?',
     a: 'No, only for wedding businesses.',
   },
+  areaFaq,
 ];

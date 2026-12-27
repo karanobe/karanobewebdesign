@@ -7,13 +7,13 @@ export const GET = () =>
   new Response(
     `# ${site.name}
 
-> Karan Oberoi designs and builds websites for wedding businesses: planners, photographers, venues and bridal studios. Based in Placentia, Orange County, California, and working with clients across the United States. ${priceLine}
+> Karan Oberoi designs and builds websites for wedding businesses: planners, photographers, venues and bridal studios. Based in ${site.city}, California, serving ${site.nearby.join(', ')} and the rest of Orange County, and working with clients across the United States. ${priceLine}
 
 ## Prices (US dollars)
 
 ${prices.map((p) => `### ${p.name}: ${p.price} ${p.unit}\n\n${p.summary}\n\n${p.includes.map((x) => `- ${x}`).join('\n')}`).join('\n\n')}
 
-Website in a Day: ${priceNote.charAt(0).toLowerCase()}${priceNote.slice(1)} Pay half upfront and half when the site goes live.
+Website in a Day: ${priceNote.charAt(0).toLowerCase()}${priceNote.slice(1)} Websites and online stores are paid in full upfront. Hosting and care is billed monthly.
 
 ## Pages
 
