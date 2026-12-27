@@ -23,9 +23,9 @@ const types = [...niches.map((n) => n.formType), 'Florist or other vendor', 'Som
   </fieldset>
 
   <fieldset data-step="3">
-    <legend tabindex="-1">What would you like to change?</legend>
+    <legend tabindex="-1">About your website</legend>
     <div class="field"><label for="f-site">Current website <span>optional</span></label><input id="f-site" name="current_website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" /></div>
-    <div class="field"><label for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" rows="5" placeholder="Better inquiries, a fresh look, a first website. A few words is fine."></textarea></div>
+    <div class="field"><label for="f-msg">What do you need?</label><textarea id="f-msg" name="message" rows="5" placeholder="A few words is fine."></textarea></div>
   </fieldset>
 
   <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_hp" tabindex="-1" autocomplete="off" /></label></div>
@@ -38,8 +38,8 @@ const types = [...niches.map((n) => n.formType), 'Florist or other vendor', 'Som
   <p class="reply-err" role="alert" hidden>That didn’t send. Please try again, or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 </form>
 <div class="reply reply-done" id="contact-done" tabindex="-1" hidden>
-  <h2>Thank you. It’s on its way.</h2>
-  <p>I will reply within 24 hours. If something comes up before then, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Thanks, I got it.</h2>
+  <p>I’ll reply within 24 hours. You can also email me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 </div>
 
 <script>
