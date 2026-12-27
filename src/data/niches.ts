@@ -33,11 +33,12 @@ export const niches: Niche[] = [
     featureLabel: 'Sprig & Ivy, a planner in Orange County',
     featureNote: 'This is a live site I built for a planner who offers three levels of service. Each part is there for a reason.',
     notes: [
-      { y: 0.09, h: 'The style, straight away', p: 'One photograph and one line. A couple knows whether this feels like their wedding before they scroll.' },
-      { y: 0.27, h: 'The person behind it', p: 'They will share a very long day with you. Your face and your story belong near the top.' },
-      { y: 0.47, h: 'Packages side by side', p: 'Day-of, partial and full planning, so people arrive at the first call knowing roughly what they want.' },
-      { y: 0.64, h: 'The questions they are shy about', p: 'What does a planner actually do? Saying it plainly saves you explaining it in every email.' },
-      { y: 0.76, h: 'Proof, in pictures and words', p: 'Real events, then reviews with names, places and years.' },
+      { y: 0.09, h: 'The style, then the date', p: 'One photograph, one line, and a button that says “Check your date”. That is the first thing a couple wants to know.' },
+      { y: 0.2, h: 'The person behind it', p: 'They will share a very long day with you. Your face and your story belong near the top.' },
+      { y: 0.36, h: 'Weddings, big enough to feel', p: 'Photos that run edge to edge, with the venue named. Couples look for a place like theirs.' },
+      { y: 0.58, h: 'Packages side by side', p: 'Day-of, partial and full planning, so people arrive at the first call knowing roughly what they want.' },
+      { y: 0.71, h: 'The questions they are shy about', p: 'What does a planner cost? My venue has a coordinator, so do I need one? Answer it here and you stop answering it by email.' },
+      { y: 0.88, h: 'Kind words you can check', p: 'Each review has a name, a service, a year and where it was posted.' },
     ],
     pagesHead: 'What a planner’s site needs',
     pages: [
