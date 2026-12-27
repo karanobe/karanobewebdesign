@@ -1,16 +1,17 @@
 ---
-import { prices } from '../data/site';
+import { prices, priceNote } from '../data/site';
 interface Props { full?: boolean }
 const { full = false } = Astro.props;
 const Tag = full ? 'h2' : 'h3';
 ---
 <div class:list={['menu-card', full && 'menu-full']} data-in>
-  {prices.map((p) => (
-    <div class="course" id={full ? p.id : undefined}>
+  {prices.map((p, i) => (
+    <div class:list={['course', i === 0 && 'course-main']} id={full ? p.id : undefined}>
       <Tag class="course-name">{p.name}</Tag>
       <p class="course-price">{p.price} <span>{p.unit}</span></p>
       <p class="course-sum">{p.summary}</p>
       {full && <ul>{p.includes.map((x) => <li>{x}</li>)}</ul>}
+      {i === 0 && <p class="course-note">{priceNote}</p>}
     </div>
   ))}
 </div>

@@ -11,13 +11,13 @@ const on = (href: string) => here === href || here.startsWith(href + '/');
     <nav class="links" aria-label="Main">
       {nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
-    <a class="btn btn-sm head-cta" href="/contact">Start a project</a>
+    <a class="btn btn-sm head-cta" href="/contact">Book your day</a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
   <div class="menu" id="menu">
     <nav class="menu-list" aria-label="Mobile">
       {nav.map((n) => <a class="menu-big" href={n.href}>{n.label}</a>)}
-      <a class="menu-big" href="/contact">Start a project</a>
+      <a class="menu-big" href="/contact">Book your day</a>
       <div class="menu-small">
         {niches.map((n) => <a href={`/${n.slug}`}>For {n.card.toLowerCase()}</a>)}
         <a href={`mailto:${site.email}`}>{site.email}</a>

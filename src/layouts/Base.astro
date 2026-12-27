@@ -54,7 +54,7 @@ const graph: Record<string, unknown>[] = [
       { '@type': 'State', name: 'California' },
       { '@type': 'Country', name: 'United States' },
     ],
-    priceRange: '$500 - $3000',
+    priceRange: '$500+',
     sameAs: [site.instagram],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -63,9 +63,10 @@ const graph: Record<string, unknown>[] = [
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: p.name, description: p.summary, url: `${site.url}/services#${p.id}` },
         priceSpecification: {
-          '@type': p.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+          '@type': p.kind === 'monthly' ? 'UnitPriceSpecification' : 'PriceSpecification',
           priceCurrency: 'USD',
-          ...(p.monthly ? { price: p.min, unitText: 'month' } : { minPrice: p.min, ...(p.max && { maxPrice: p.max }) }),
+          ...(p.kind === 'from' ? { minPrice: p.amount } : { price: p.amount }),
+          ...(p.kind === 'monthly' && { unitText: 'month' }),
         },
       })),
     },

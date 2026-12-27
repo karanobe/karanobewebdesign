@@ -10,7 +10,7 @@ import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
 import { niches } from '../data/niches';
 import { bySlug } from '../data/projects';
-import { site, faqs } from '../data/site';
+import { site, faqs, prices } from '../data/site';
 
 export const getStaticPaths = () => niches.map((n) => ({ params: { niche: n.slug }, props: { n } }));
 const { n } = Astro.props;
@@ -19,7 +19,6 @@ const also = n.also.map(bySlug);
 const others = niches.filter((x) => x.slug !== n.slug);
 const crumbs = [{ name: 'Home', url: '/' }, { name: n.card, url: `/${n.slug}` }];
 const questions = [...n.faqs, faqs[1], faqs[3]];
-const min = n.slug === 'wedding-venue-websites' ? 800 : 500;
 const schema = [{
   '@type': 'Service',
   '@id': `${site.url}/${n.slug}#service`,
@@ -30,7 +29,7 @@ const schema = [{
   provider: { '@id': `${site.url}/#business` },
   audience: { '@type': 'BusinessAudience', audienceType: `${n.card} ${n.cardLine}` },
   areaServed: [{ '@type': 'AdministrativeArea', name: 'Orange County, California' }, { '@type': 'Country', name: 'United States' }],
-  offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: min, priceCurrency: 'USD' } },
+  offers: { '@type': 'Offer', name: prices[0].name, price: prices[0].amount, priceCurrency: 'USD' },
 }];
 ---
 <Base title={n.title} description={n.description} ogImage={`/og/${n.slug}.jpg`} crumbs={crumbs} faqs={questions} schema={schema} headerTone="blue">
@@ -40,7 +39,7 @@ const schema = [{
       <Crumbs items={crumbs} />
       <h1 class="h-xxl rise">{n.h1}</h1>
       <p class="lead rise">{n.intro}</p>
-      <p class="hero-links rise"><a class="btn" href={`/contact?type=${encodeURIComponent(n.formType)}`}>Start a project</a><a class="link" href="#example">See an example</a></p>
+      <p class="hero-links rise"><a class="btn" href={`/contact?type=${encodeURIComponent(n.formType)}`}>Book your day</a><a class="link" href="#example">See an example</a></p>
      </div>
      <div class="niche-art">
        <Phone src={also[0].phone} alt={`${also[0].name} website on a phone`} eager />
@@ -85,7 +84,7 @@ const schema = [{
 
   <section class="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="split-head" data-in><h2 id="price-h" class="h-xl">What it costs.</h2><p>Published prices, two payments, no long-term contract.</p></div>
+      <div class="split-head" data-in><h2 id="price-h" class="h-xl">One day. $500.</h2><p>Up to five pages, paid in two halves. The first half books your day.</p></div>
       <Prices />
       <p class="after"><a class="link" href="/services">See what’s included <Arrow /></a></p>
     </div>
