@@ -12,7 +12,7 @@ import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
 import Arrow from '../components/Arrow.astro';
 import { bySlug } from '../data/projects';
-import { faqs } from '../data/site';
+import { faqs, payNote } from '../data/site';
 const featured = ['sprig-and-ivy', 'tania-oberoi', 'prathaa-design-studio', 'feteio', 'karanobe-photography'].map(bySlug);
 ---
 <Base
@@ -50,7 +50,7 @@ const featured = ['sprig-and-ivy', 'tania-oberoi', 'prathaa-design-studio', 'fet
     <div class="wrap">
       <div class="split-head" data-in>
         <h2 id="price-h" class="h-xl">Pricing</h2>
-        <p>Paid in full upfront.</p>
+        <p>{payNote}</p>
       </div>
       <Prices />
       <p class="after"><a class="link" href="/services">See what’s included <Arrow /></a></p>

@@ -10,7 +10,7 @@ import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
 import { niches } from '../data/niches';
 import { bySlug } from '../data/projects';
-import { site, areaFaq, areaServed, faqs, prices } from '../data/site';
+import { site, areaFaq, areaServed, faqs, payNote, prices } from '../data/site';
 
 export const getStaticPaths = () => niches.map((n) => ({ params: { niche: n.slug }, props: { n } }));
 const { n } = Astro.props;
@@ -84,7 +84,7 @@ const schema = [{
 
   <section class="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="split-head" data-in><h2 id="price-h" class="h-xl">Pricing</h2><p>Paid in full upfront.</p></div>
+      <div class="split-head" data-in><h2 id="price-h" class="h-xl">Pricing</h2><p>{payNote}</p></div>
       <Prices />
       <p class="after"><a class="link" href="/services">See what’s included <Arrow /></a></p>
     </div>

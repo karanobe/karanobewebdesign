@@ -6,7 +6,7 @@ import PlaceCards from '../components/PlaceCards.astro';
 import Speed from '../components/Speed.astro';
 import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
-import { faqs } from '../data/site';
+import { faqs, payNote } from '../data/site';
 ---
 <Base
   title="Website in a Day for Wedding Businesses in Orange, CA | $500"
@@ -17,7 +17,7 @@ import { faqs } from '../data/site';
 >
   <section class="page-top wrap">
     <h1 class="h-xxl rise">Your website, in a day.</h1>
-    <p class="lead rise">Pay in full upfront.</p>
+    <p class="lead rise">{payNote}</p>
   </section>
   <section class="wrap price-page" aria-label="Prices"><Prices full /></section>
   <RunOfShow />

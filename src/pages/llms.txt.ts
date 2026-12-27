@@ -1,4 +1,4 @@
-import { site, prices, priceLine, priceNote, faqs } from '../data/site';
+import { site, prices, priceLine, priceNote, payNote, faqs } from '../data/site';
 import { niches } from '../data/niches';
 import { projects } from '../data/projects';
 
@@ -13,7 +13,7 @@ export const GET = () =>
 
 ${prices.map((p) => `### ${p.name}: ${p.price} ${p.unit}\n\n${p.summary}\n\n${p.includes.map((x) => `- ${x}`).join('\n')}`).join('\n\n')}
 
-Website in a Day: ${priceNote.charAt(0).toLowerCase()}${priceNote.slice(1)} Websites and online stores are paid in full upfront. Hosting and care is billed monthly.
+Website in a Day: ${priceNote.charAt(0).toLowerCase()}${priceNote.slice(1)} ${payNote} Hosting and care is billed monthly.
 
 ## Pages
 
