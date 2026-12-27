@@ -136,11 +136,11 @@ export const niches: Niche[] = [
     featureLabel: 'Prathaa Design Studio, bridal wear in Corona',
     featureNote: 'This one is built to book studio visits, because the clothes are better in person.',
     notes: [
-      { y: 0.08, h: 'What and where', p: 'Indian wedding wear from a studio in Corona, plus pop-ups.' },
-      { y: 0.17, h: 'Pick a cloth', p: 'Choose a fabric and the outfit changes.' },
-      { y: 0.38, h: 'Shop by person', p: 'Bride, groom, everyone else.' },
-      { y: 0.66, h: 'Every city', p: 'Each one has a way to ask for the next date.' },
-      { y: 0.88, h: 'Why it takes months', p: 'Weaving, dyeing, embroidery. It helps explain the price too.' },
+      { y: 0.1, h: 'What and where', p: 'Indian wedding wear from a studio in Corona, plus pop-ups.' },
+      { y: 0.19, h: 'Pick a color', p: 'The outfit and the background change to match.' },
+      { y: 0.37, h: 'Shop by person', p: 'Bride, groom, family and guests.' },
+      { y: 0.67, h: 'Every city', p: 'Each one has a link to hear about the next pop-up.' },
+      { y: 0.86, h: 'How it’s made', p: 'Weaving, dyeing, embroidery. It helps explain the price too.' },
     ],
     pagesHead: 'What a bridal site needs',
     pages: [
