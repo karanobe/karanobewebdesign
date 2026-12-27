@@ -10,7 +10,7 @@ import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
 import { niches } from '../data/niches';
 import { bySlug } from '../data/projects';
-import { site, faqs, prices } from '../data/site';
+import { site, areaFaq, areaServed, faqs, payNote, prices } from '../data/site';
 
 export const getStaticPaths = () => niches.map((n) => ({ params: { niche: n.slug }, props: { n } }));
 const { n } = Astro.props;
@@ -18,7 +18,7 @@ const f = bySlug(n.feature);
 const also = n.also.map(bySlug);
 const others = niches.filter((x) => x.slug !== n.slug);
 const crumbs = [{ name: 'Home', url: '/' }, { name: n.card, url: `/${n.slug}` }];
-const questions = [...n.faqs, ...faqs.slice(0, 3)];
+const questions = [...n.faqs, ...faqs.slice(0, 3), areaFaq];
 const schema = [{
   '@type': 'Service',
   '@id': `${site.url}/${n.slug}#service`,
@@ -28,7 +28,7 @@ const schema = [{
   url: `${site.url}/${n.slug}`,
   provider: { '@id': `${site.url}/#business` },
   audience: { '@type': 'BusinessAudience', audienceType: `${n.card} ${n.cardLine}` },
-  areaServed: [{ '@type': 'AdministrativeArea', name: 'Orange County, California' }, { '@type': 'Country', name: 'United States' }],
+  areaServed,
   offers: { '@type': 'Offer', name: prices[0].name, description: `${prices[0].price} ${prices[0].unit}. ${prices[0].summary}`, price: prices[0].amount, priceCurrency: 'USD', url: `${site.url}/services#${prices[0].id}` },
 }];
 ---
@@ -84,7 +84,7 @@ const schema = [{
 
   <section class="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="split-head" data-in><h2 id="price-h" class="h-xl">Pricing</h2><p>Half upfront, half when it’s live.</p></div>
+      <div class="split-head" data-in><h2 id="price-h" class="h-xl">Pricing</h2><p>{payNote}</p></div>
       <Prices />
       <p class="after"><a class="link" href="/services">See what’s included <Arrow /></a></p>
     </div>
