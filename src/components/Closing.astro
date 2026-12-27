@@ -1,8 +1,8 @@
 ---
 import Rings from './Rings.astro';
 import { site } from '../data/site';
-interface Props { type?: string; heading?: string }
-const { type, heading = 'Let’s set a date.' } = Astro.props;
+interface Props { heading?: string }
+const { heading = 'Let’s set a date.' } = Astro.props;
 ---
 <section class="closing" aria-labelledby="closing-h">
   <div class="wrap" data-in>
@@ -10,7 +10,7 @@ const { type, heading = 'Let’s set a date.' } = Astro.props;
     <h2 id="closing-h" class="h-xxl">{heading}</h2>
     <p>It starts with a free 15-minute call.</p>
     <p class="closing-links">
-      <a class="btn btn-blue" href={type ? `/contact?type=${encodeURIComponent(type)}` : '/contact'}>Book your day</a>
+      <a class="btn btn-blue" href={site.bookingUrl}>Book your day</a>
       <a class="link" href={`mailto:${site.email}`}>or email {site.email}</a>
     </p>
   </div>

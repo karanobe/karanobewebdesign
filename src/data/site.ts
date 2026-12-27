@@ -8,6 +8,8 @@ export const site = {
   city: 'Orange',
   /** cities around Orange, for the FAQ, llms.txt and structured data */
   nearby: ['Anaheim', 'Santa Ana', 'Tustin', 'Villa Park', 'Garden Grove', 'Fullerton', 'Placentia', 'Yorba Linda', 'Irvine'],
+  /** where every "Book your day" button goes */
+  bookingUrl: 'https://app.flowmap.com/public/VkEymRc',
   formEndpoint: 'https://submit-form.com/jBP7k8OCH',
 };
 
