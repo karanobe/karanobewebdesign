@@ -200,5 +200,5 @@ export const otherWork = [
   { name: 'Sugarloom Cookies', kind: 'Bakery, demo site', url: 'https://sugarloom-cookies.vercel.app/', shot: img('sugarloom') },
   { name: 'Apex Prints', kind: 'Art print store', url: 'https://apexprints.vercel.app/', shot: img('apex') },
   { name: 'Fresh Eats', kind: 'Meal delivery', url: 'https://fresheats.karanobe.com/', shot: img('fresh-eats') },
-  { name: '40-Min Method', kind: 'Training programs', url: 'https://dailyshred.vercel.app/', shot: img('40-min') },
+  { name: 'The Method', kind: 'Workout plans with 3D demos', url: 'https://dailyshred.vercel.app/', shot: img('40-min') },
 ];
